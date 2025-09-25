@@ -1,0 +1,81 @@
+def check_integers_differ_by_ten(numbers):
+    """
+    Test if a list contains exactly 100 integers between 0 and 999,
+    all differing by 10 from one another.
+    
+    Args:
+        numbers: List of integers to test
+        
+    Returns:
+        bool: True if conditions are met, False otherwise
+    """
+    # Check if list has exactly 100 elements
+    if len(numbers) != 100:
+        return False
+    
+    # Check if all numbers are integers between 0 and 999
+    for num in numbers:
+        if not isinstance(num, int) or num < 0 or num > 999:
+            return False
+    
+    # Sort the list to check consecutive differences
+    sorted_numbers = sorted(numbers)
+    
+    # Check if consecutive numbers differ by exactly 10
+    for i in range(1, len(sorted_numbers)):
+        if sorted_numbers[i] - sorted_numbers[i-1] != 10:
+            return False
+    
+    return True
+
+
+# Test cases
+def test_function():
+    # Test case 1: Valid sequence (0 to 990 by 10s)
+    test1 = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 
+             160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 
+             300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 
+             440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 
+             580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 
+             720, 730, 740, 750, 760, 770, 780, 790, 800, 810, 820, 830, 840, 850, 
+             860, 870, 880, 890, 900, 910, 920, 930, 940, 950, 960, 970, 980, 990]
+    
+    # Test case 2: Invalid sequence (only 50 elements, differ by 20)
+    test2 = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 
+             300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 
+             580, 600, 620, 640, 660, 680, 700, 720, 740, 760, 780, 800, 820, 840, 
+             860, 880, 900, 920, 940, 960, 980]
+    
+    # Test case 3: Invalid - missing one element
+    test3 = list(range(0, 990, 10))  # 99 elements instead of 100
+    
+    # Test case 4: Invalid - contains number > 999
+    test4 = list(range(0, 1000, 10))  # Goes up to 990, but let's modify one
+    test4[-1] = 1000  # This makes it invalid (> 999)
+    
+    # Test case 5: Valid but unordered
+    test5 = list(range(0, 1000, 10))
+    test5.reverse()  # Reverse the order
+    
+    print("Test Results:")
+    print(f"Test 1 (valid sequence): {check_integers_differ_by_ten(test1)}")
+    print(f"Test 2 (invalid - 50 elements, differ by 20): {check_integers_differ_by_ten(test2)}")
+    print(f"Test 3 (invalid - 99 elements): {check_integers_differ_by_ten(test3)}")
+    print(f"Test 4 (invalid - contains 1000): {check_integers_differ_by_ten(test4)}")
+    print(f"Test 5 (valid but unordered): {check_integers_differ_by_ten(test5)}")
+
+
+# Run the tests
+if __name__ == "__main__":
+    test_function()
+    
+    # Test with the exact examples from the problem
+    print("\n" + "="*50)
+    print("Testing with provided examples:")
+    
+    example1 = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800, 810, 820, 830, 840, 850, 860, 870, 880, 890, 900, 910, 920, 930, 940, 950, 960, 970, 980, 990]
+    
+    example2 = [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740, 760, 780, 800, 820, 840, 860, 880, 900, 920, 940, 960, 980]
+    
+    print(f"Example 1 result: {check_integers_differ_by_ten(example1)}")
+    print(f"Example 2 result: {check_integers_differ_by_ten(example2)}")
